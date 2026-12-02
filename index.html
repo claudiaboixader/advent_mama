@@ -241,6 +241,13 @@
         </p>
       </div>
 
+      <div class="rules-section">
+        <h4>📖 Instruccions</h4>
+        <p>
+          Aquí podràs consultar les instruccions del joc i les normes de participació.
+        </p>
+      </div>
+
       <button onclick="closeRules()">
         Som-hi, a jugar! 🎄
       </button>
@@ -296,9 +303,12 @@
         <i class="fa-solid fa-trophy text-yellow-500"></i> 2. Rànquing en directe
       </button>
 
-      <!-- NOU BOTÓ: Pestanya 3 / Premis Especials -->
       <button id="tab-awards-btn" onclick="switchTab('awards')" class="tab-btn flex-1 sm:flex-none px-6 py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-gray-600 hover:text-festive-green hover:bg-gray-100">
         <i class="fa-solid fa-gift text-yellow-500"></i> 3. Premis Especials
+      </button>
+
+      <button id="tab-instructions-btn" onclick="switchTab('instructions')" class="tab-btn flex-1 sm:flex-none px-6 py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-gray-600 hover:text-festive-green hover:bg-gray-100">
+        <i class="fa-solid fa-book text-yellow-500"></i> 4. Instruccions
       </button>
 
     </div>
@@ -437,6 +447,29 @@
       </div>
     </section>
 
+    <!-- SECCIÓ 4 -->
+    <section id="section-instructions" class="hidden w-full space-y-6">
+
+        <div class="glass-card rounded-3xl p-6 md:p-10 festive-shadow
+                    bg-gradient-to-b from-white/90 to-amber-50/40
+                    w-full max-w-none">
+
+            <h2 class="text-center font-holiday text-3xl md:text-4xl
+                      font-bold text-festive-darkred mb-8">
+                📖 Instruccions 📖
+            </h2>
+
+            <!-- Contingut a amplada completa -->
+            <div id="instructions-container"
+                class="w-full max-w-none flex flex-col gap-6">
+
+                <!-- Renderitzat per JavaScript -->
+
+            </div>
+
+        </div>
+
+    </section>
   </main>
 
   <!-- MODAL DIA ACTIU / BLOQUEJAT -->
@@ -565,7 +598,7 @@
         title: "Dia 13: Qui és aquest/a nen/a?",
         image: "imatges/dia_13.jpeg",
         solution: "Marta Játiva",
-        hint: "Pista del dia 13: Rebelde con causa."
+        hint: "Pista del dia 13: Viu al costat del CAP."
       },
       {
         day: 14,
@@ -794,10 +827,11 @@
       setInterval(() => {
         fetchGoogleSheetsData();
       }, 30000); 
+      renderInstructions();
     };
 
     function switchTab(tabName) {
-      ['calendar', 'ranking', 'awards'].forEach(t => {
+      ['calendar', 'ranking', 'awards', 'instructions'].forEach(t => {
         const sec = document.getElementById(`section-${t}`);
         const btn = document.getElementById(`tab-${t}-btn`);
         if (sec) sec.classList.add('hidden');
@@ -820,6 +854,7 @@
         fetchGoogleSheetsData();
         renderSpecialAwards(); 
         renderDirectAwards();
+        renderInstructions();
       }
     }
     
@@ -1372,6 +1407,194 @@
         ? normalizeName(correctGuesses[0].user)
         : null;
     }
+
+    function renderInstructions() {
+      const container = document.getElementById('instructions-container');
+      // write the instruccions that are showed first time user opens the page
+      container.innerHTML = `
+          <div class="w-full max-w-none bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10 lg:p-12">
+
+            <!-- CAPÇALERA -->
+            <div class="text-center mb-10">
+              <div class="text-5xl mb-4">🎄</div>
+              <h2 class="text-2xl md:text-4xl font-extrabold text-festive-green mb-4">
+                Benvinguts al Calendari d'Advent de l'EAP Baix Berguedà 2026!
+              </h2>
+              <p class="text-lg md:text-xl font-semibold text-gray-600">
+                31 dies, 34 professionals i molts punts en joc!
+              </p>
+              <div class="w-24 h-1 bg-yellow-400 rounded-full mx-auto mt-5"></div>
+            </div>
+
+            <!-- INTRODUCCIÓ -->
+            <div class="bg-green-50 rounded-2xl p-6 md:p-8 mb-8">
+              <h3 class="text-xl font-bold text-festive-green mb-4">
+                🎅 Com funciona el joc?
+              </h3>
+
+              <p class="text-gray-700 leading-relaxed mb-4">
+                Cada dia, a les <strong>00:00 h de la nit</strong>, s'obrirà
+                una nova casella del calendari d'Advent i descobriràs
+                el professional amagat del dia.
+              </p>
+
+              <p class="text-gray-700 leading-relaxed mb-4">
+                La teva missió serà endevinar qui s'amaga darrere de cada
+                professional! Tindràs temps fins a les
+                <strong>23:59 h del mateix dia</strong> per encertar la resposta.
+                Però alerta, com més ràpid l'encertis, més punts guanyaràs, així que 
+                no et despistis!
+              </p>
+
+              <p class="text-gray-700 leading-relaxed">
+                Per respondre, fes clic a la casella del dia corresponent
+                i omple el formulari amb el nom del professional.
+                No t'oblidis d'escriure <strong>el teu pseudònim</strong>,
+                ja que serà el que apareixerà al rànquing. I recorda, escriu-lo sempre 
+                de la mateixa manera per poder acumular punts!
+              </p>
+
+              <p class="text-gray-700 leading-relaxed mt-4">
+                Un cop respost el formulari, ves al rànquing, busca el teu pseudònim i 
+                comprova si la teva resposta és correcta.
+              </p>
+            </div>
+
+            <!-- SISTEMA DE PUNTUACIÓ -->
+            <div class="mb-10">
+              <h3 class="text-xl md:text-2xl font-bold text-gray-800 text-center mb-3">
+                🏆 Com es reparteixen els punts?
+              </h3>
+
+              <p class="text-gray-600 text-center mb-6">
+                Com més aviat l'encertis, més punts guanyaràs!
+                La rapidesa té premi!
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 text-center">
+                  <div class="text-4xl mb-3">🥇</div>
+                  <p class="font-bold text-gray-700">Primer intent correcte</p>
+                  <p class="text-3xl font-extrabold text-yellow-600 mt-2">100</p>
+                  <p class="text-sm text-gray-500">punts</p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center">
+                  <div class="text-4xl mb-3">🥈</div>
+                  <p class="font-bold text-gray-700">Segon intent correcte</p>
+                  <p class="text-3xl font-extrabold text-gray-500 mt-2">90</p>
+                  <p class="text-sm text-gray-500">punts</p>
+                </div>
+
+                <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6 text-center">
+                  <div class="text-4xl mb-3">🥉</div>
+                  <p class="font-bold text-gray-700">Tercer intent correcte</p>
+                  <p class="text-3xl font-extrabold text-orange-600 mt-2">75</p>
+                  <p class="text-sm text-gray-500">punts</p>
+                </div>
+
+                <div class="bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
+                  <div class="text-4xl mb-3">🎯</div>
+                  <p class="font-bold text-gray-700">Quart intent o posteriors</p>
+                  <p class="text-3xl font-extrabold text-festive-green mt-2">60</p>
+                  <p class="text-sm text-gray-500">punts</p>
+                </div>
+
+              </div>
+
+              <div class="mt-5 bg-blue-50 border border-blue-100 rounded-xl p-5">
+                <p class="text-gray-700 leading-relaxed">
+                  💡 <strong>Important!</strong> Els intents són il·limitats,
+                  però només es comptabilitzarà la primera resposta correcta de cada
+                  de cada dia. Així que un cop encertat, no cal que enviïs més respostes per aquell dia.
+                </p>
+              </div>
+            </div>
+
+            <!-- SECCIONS DE LA WEB -->
+            <div class="mb-10">
+              <h3 class="text-xl md:text-2xl font-bold text-gray-800 text-center mb-6">
+                📱 Què trobaràs a la web?
+              </h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="text-3xl">📅</span>
+                    <h4 class="text-lg font-bold text-festive-green">
+                      Calendari d'Advent
+                    </h4>
+                  </div>
+                  <p class="text-gray-600 leading-relaxed">
+                    Aquí podràs descobrir el professional amagat de cada dia
+                    i enviar les teves respostes.
+                  </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="text-3xl">🏆</span>
+                    <h4 class="text-lg font-bold text-festive-green">
+                      Rànquing en directe
+                    </h4>
+                  </div>
+                  <p class="text-gray-600 leading-relaxed">
+                    Podràs consultar la teva puntuació, comparar-la amb la
+                    de la resta de participants i comprovar si les respostes
+                    que has enviat són correctes.
+                  </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="text-3xl">🎁</span>
+                    <h4 class="text-lg font-bold text-festive-green">
+                      Premis especials
+                    </h4>
+                  </div>
+                  <p class="text-gray-600 leading-relaxed">
+                    Aquí podràs descobrir els premis especials i consultar
+                    qui són els guanyadors!
+                  </p>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="text-3xl">📖</span>
+                    <h4 class="text-lg font-bold text-festive-green">
+                      Instruccions
+                    </h4>
+                  </div>
+                  <p class="text-gray-600 leading-relaxed">
+                    Aquí podràs consultar les instruccions del joc i les
+                    normes de participació sempre que ho necessitis.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- FINAL -->
+            <div class="bg-gradient-to-r from-green-800 to-green-600 rounded-2xl p-8 md:p-10 text-center text-white">
+              <div class="text-4xl mb-4">🎄✨🎅</div>
+
+              <h3 class="text-2xl md:text-3xl font-extrabold mb-4">
+                Que comenci el repte!
+              </h3>
+
+              <p class="text-green-50 leading-relaxed mb-7 max-w-2xl mx-auto">
+                Posa a prova la teva memòria, demostra quant coneixes
+                els teus companys i companyes i intenta arribar al podi.
+                I sobretot... gaudeix de l'esperit nadalenc!
+              </p>
+            </div>
+
+          </div>
+      `;
+    }
+
 
     function renderDirectAwards() {
       const container = document.getElementById('direct-awards-container');
