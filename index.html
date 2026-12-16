@@ -256,7 +256,7 @@
   </div>
 
     <!-- Missatge anunciant canvis -->
-   <div id="announcementOverlay" class="rules-overlay hidden">
+  <div id="announcementOverlay" class="rules-overlay hidden">
     <div class="rules-message">
       <h2>📢 Avís important sobre el calendari!</h2>
 
@@ -708,7 +708,7 @@
       {
         day: 25,
         title: "Dia 25: Qui s'amaga aquí?",
-        image: "imatges/dia_25.png",
+        image: "imatges/dia_25.jpeg",
         solution: "Paqui",
         hint: "Pista del dia 25: Un dia 25 també és el seu aniversari."
       },
@@ -794,9 +794,11 @@
       // Agafem l'any actual
       const now = new Date();
       const year = now.getFullYear();
-    
-      // Retorna l'objecte Data que correspon al desembre (mes 11) del dia passat per paràmetre, a les 00:00:00h
-      return new Date(year, month_advent, dayNum, 0, 0, 0);
+      if (dayNum === 10 || dayNum === 20 || dayNum === 30) {
+        return new Date(year, month_advent, dayNum, 10, 30, 0);
+      } else {
+        return new Date(year, month_advent, dayNum, 0, 0, 0);
+      }
     }
 
     function isDayUnlocked(dayNum) {  
@@ -804,9 +806,6 @@
       // 3. Crearem la data objectiu: Desembre (mes 11) del dia corresponent a les 00:00:00 h
       // (Recorda que a JavaScript els mesos van de 0 a 11, per tant 11 = Desembre)
       const unlockDate = getUnlockDateForDay(dayNum);
-      if (dayNum === 10 || dayNum === 20 || dayNum === 30) {
-        unlockDate.setHours(10, 30, 0, 0); // 10:30:00.000
-      }
       // 4. Retorna true només si el moment actual a Espanya és igual o superior a les 00:00 d'aquell dia
       return now >= unlockDate;
     }
@@ -1002,6 +1001,12 @@
       const currentMonth = now.getMonth();
       const currentDay = now.getDate();
 
+      // Definir hora obertura
+      if (dayNum === 10 || dayNum === 20 || dayNum ===30) {
+        hora_day = "10:30"
+      } else {
+        hora_day = "00:00"
+      }
       // Definim els 3 estats
       const esAvui = (currentMonth === month_advent && currentDay === dayNum);
       const esPassat = (currentMonth === month_advent && currentDay > dayNum) || (currentMonth > month_advent); // O si ja ha passat desembre
@@ -1061,7 +1066,7 @@
             </div>
  
             <h3 class="text-2xl font-bold text-gray-900">Dia ${dayObj.day} de Desembre</h3>
-            <p class="text-xs text-gray-500 max-w-xs mx-auto">Aquesta finestreta s'obrirà automàticament el dia ${dayObj.day} de desembre a les 00:00h.</p>
+            <p class="text-xs text-gray-500 max-w-xs mx-auto">Aquesta finestreta s'obrirà automàticament el dia ${dayObj.day} de desembre a les ${hora_day}h.</p>
             
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 my-2">
               <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">Falten per al desbloqueig:</p>
@@ -1934,7 +1939,7 @@
       container.innerHTML = html;
     }
 
-        // Mostra l'anunci durant tot el dia 9 de desembre de l'any actual
+    // Mostra l'anunci durant tot el dia 9 de desembre de l'any actual
     function shouldShowAnnouncement() {
       const now = new Date();
       const year = now.getFullYear();
