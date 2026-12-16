@@ -531,7 +531,7 @@
     
     // Canvia 'entry.123456789' pel teu codi real de Google Forms:
     const ENTRY_DAY_ID = "entry.236020932";
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzr-fxbCUydGRLquAmLFh5U_OktYFizbmu2OwbswP5grvwbQbPZkKMEJeHw4r51uGOG/exec"
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9uWsx4vpSjEuQj66zTuUzgQKtO3F3Uf0T_vf_TQlb-m02XynwYEwY6YHAJPPG6Lx_/exec"
 
     // Configuració de les 24 Finestres de l'Advent
     const adventDays = [
@@ -675,7 +675,8 @@
         image: "imatges/dia_20.png",
         solution_1: "Txell Escalé",
         solution_2: "Anna Vancells",
-        hint: "Pista del dia 20: Companyes, però sense estar juntes."
+        solution_3: "Sandra Català",
+        hint: "Pista del dia 20: Avui va de nens."
       },
       {
         day: 21,
@@ -833,9 +834,12 @@
             const guess = getValue(row[3]);
             const guess_double_1 = getValue(row[5]);
             const guess_double_2 = getValue(row[6]);
+            const guess_triple_1 = getValue(row[8]);
+            const guess_triple_2 = getValue(row[9]);
+            const guess_triple_3 = getValue(row[7]);
 
             if (user && !isNaN(day)) {
-              submittedGuesses.push({ timestamp, day, user, guess, guess_double_1, guess_double_2 });
+              submittedGuesses.push({ timestamp, day, user, guess, guess_double_1, guess_double_2, guess_triple_1, guess_triple_2, guess_triple_3});
             }
           }
         }
@@ -939,7 +943,9 @@
           // ==========================================
           // CAS 2: DIES PASSATS (Oberts, mostren la solució / el nom)
           // ==========================================
-          if (dayObj.solution_1 && dayObj.solution_2) {
+          if (dayObj.solution_3) {
+            dayObj.solution = `${dayObj.solution_1} / ${dayObj.solution_2} / ${dayObj.solution_3}`;
+          } else if (dayObj.solution_1 && dayObj.solution_2) {
             // Si hi ha dues solucions possibles, les mostrem amb una barra
             dayObj.solution = `${dayObj.solution_1} / ${dayObj.solution_2}`;
           }
@@ -1118,9 +1124,13 @@
     }
 
     function checkSolution(dayObj, guess) {
-        if (guess.guess_double_1 && guess.guess_double_2) {
+        if (guess.guess_triple_1 && guess.guess_triple_2 && guess.guess_triple_3) {
+            return normalizeName(dayObj.solution_1) === normalizeName(guess.guess_triple_1) &&
+                   normalizeName(dayObj.solution_2) === normalizeName(guess.guess_triple_2) &&
+                   normalizeName(dayObj.solution_3) === normalizeName(guess.guess_triple_3);
+        } else if (guess.guess_double_1 && guess.guess_double_2) {
             return normalizeName(dayObj.solution_1) === normalizeName(guess.guess_double_1) &&
-                   normalizeName(dayObj.solution_2) === normalizeName(guess.guess_double_2);
+                  normalizeName(dayObj.solution_2) === normalizeName(guess.guess_double_2);
         } else {
             return normalizeName(dayObj.solution) === normalizeName(guess.guess);
         }
