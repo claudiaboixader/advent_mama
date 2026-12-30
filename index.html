@@ -382,6 +382,21 @@
         </div>
       </div>
 
+      <!-- BÀNER DE FELIÇ ANY NOU I COMENTARIS -->
+      <div id="new-year-banner" class="hidden rounded-3xl p-6 festive-shadow bg-gradient-to-r from-festive-darkred via-festive-red to-festive-darkred text-white border-2 border-festive-gold text-center relative overflow-hidden">
+        <h2 class="font-holiday text-3xl sm:text-4xl font-bold mb-2 drop-shadow-md">
+          🎉 Moltes gràcies i Feliç Any Nou! 🥂
+        </h2>
+        <p class="text-sm sm:text-base text-red-100 max-w-2xl mx-auto mb-5 leading-relaxed">
+          Ha estat genial compartir aquest desembre amb tots/es vosaltres: descobrir les fotos, seguir la classificaió, veure els premis especials... 
+          Si us ve de gust deixar algun comentari o millora (amb nom o de forma anònima), podeu fer-ho aquí!
+        </p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSek7LGbdT0rrd8QbVXI3tn6zAcY2wYdurQEk3C27CZwl5mZRA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-6 py-3 bg-festive-gold hover:bg-amber-400 text-festive-darkred font-extrabold rounded-xl transition shadow-lg transform hover:scale-105">
+          <i class="fa-solid fa-comment-dots"></i> Deixar un comentari
+        </a>
+      </div>
+
       <div class="glass-card rounded-3xl p-6 festive-shadow overflow-visible">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div>
@@ -754,7 +769,7 @@
         title: "Dia 31: Qui s'amaga aquí?",
         image: "imatges/dia_31.jpeg",
         solution: "Viri",
-        hint: "Pista del dia 31: Ara li toca gaudir."
+        hint: "Pista del dia 31: Avui sí, li toca a ella, però quin és el seu nom real?"
       }
     ];
 
@@ -772,6 +787,7 @@
         document.getElementById("rulesOverlay").style.display = "none";
       }
       checkAnnouncement();
+      checkNewYearBanner();
     });
 
     // Close the rules and remember the visit
@@ -799,6 +815,21 @@
         return new Date(year, month_advent, dayNum, 10, 30, 0);
       } else {
         return new Date(year, month_advent, dayNum, 0, 0, 0);
+      }
+    }
+
+    function checkNewYearBanner() {
+      const banner = document.getElementById("new-year-banner");
+      if (!banner) return;
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const unlockDate = new Date(year, month_advent, 31, 0, 0, 0);
+      
+      if (now >= unlockDate) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
       }
     }
 
